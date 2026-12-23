@@ -417,25 +417,7 @@ Amount:
 </div>
 
 
-<label>
-Full name
-</label>
 
-<input
-id="customerName"
-type="text"
-placeholder="Your full name">
-
-
-<label>
-Ghana Mobile Money number
-</label>
-
-<input
-id="customerPhone"
-type="tel"
-inputmode="numeric"
-placeholder="e.g. 0241234567">
 
 
 <div class="message">
@@ -681,27 +663,9 @@ async function submitOrder() {
     return;
   }
 
-  const name = document
-    .getElementById("customerName")
-    .value.trim();
-
-  const phone = document
-    .getElementById("customerPhone")
-    .value.trim();
-
   const transactionId = document
     .getElementById("transactionReference")
     .value.trim();
-
-  if (!name) {
-    showMessage("Please enter your full name.", "error");
-    return;
-  }
-
-  if (!/^0\d{9}$/.test(phone)) {
-    showMessage("Enter a valid 10-digit Ghana phone number.", "error");
-    return;
-  }
 
   if (!selectedProduct) {
     showMessage("Please select a product first.", "error");
@@ -721,8 +685,6 @@ async function submitOrder() {
     await db.collection("Orders").add({
       customerEmail: auth.currentUser.email || "",
       userId: auth.currentUser.uid,
-      name: name,
-      phone: phone,
       network: "Telecel",
       paymentMethod: "Manual Telecel MoMo",
       momoAccountName: "DUANE MANU",
