@@ -264,12 +264,12 @@ Digital Card — Basic
 </h2>
 
 <div class="price">
-GH₵200
+$15
 </div>
 
 <button
 class="buy"
-onclick="buyProduct('Digital Card — Basic', 200)">
+onclick="buyProduct('Digital Card — Basic', 15)">
 BUY NOW
 </button>
 
@@ -283,12 +283,12 @@ Digital Card — Plus
 </h2>
 
 <div class="price">
-GH₵300
+$25
 </div>
 
 <button
 class="buy"
-onclick="buyProduct('Digital Card — Plus', 300)">
+onclick="buyProduct('Digital Card — Plus', 25)">
 BUY NOW
 </button>
 
@@ -302,12 +302,12 @@ Digital Card — Premium
 </h2>
 
 <div class="price">
-GH₵400
+$30
 </div>
 
 <button
 class="buy"
-onclick="buyProduct('Digital Card — Premium', 400)">
+onclick="buyProduct('Digital Card — Premium', 30)">
 BUY NOW
 </button>
 
@@ -443,7 +443,7 @@ placeholder="e.g. 0241234567">
 
   <p>Tap below to open the Moolre payment page.</p>
 
-  <p>Enter the amount for the card you selected.</p>
+  <p id="moolreAmountInstruction">The Ghana cedi amount will appear here when you select a card.</p>
 
   <button
     type="button"
@@ -549,6 +549,7 @@ const db = firebase.firestore();
 let selectedProduct = "";
 
 let selectedPrice = 0;
+const USD_TO_GHS = 12;
 
 
 function showPage(id) {
@@ -580,7 +581,7 @@ function buyProduct(name, price) {
 
   selectedProduct = name;
 
-  selectedPrice = price;
+  selectedPrice = price * USD_TO_GHS;
 
   document
     .getElementById("productName")
@@ -589,7 +590,11 @@ function buyProduct(name, price) {
   document
     .getElementById("productPrice")
     .textContent =
-      "GH₵" + price;
+      "GH₵" + selectedPrice.toFixed(2);
+
+  document
+    .getElementById("moolreAmountInstruction")
+    .textContent = "Enter GH₵" + selectedPrice.toFixed(2) + " on the Moolre payment page.";
 
   showMessage(
     "Secure payment powered by Moolre.",
