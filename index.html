@@ -7,27 +7,26 @@
 <title>FREE CARD MONEY</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #0b0b0f;
-  color: #fff;
+  background: #650B12;
+  color: #F4DFA7;
 }
 
 header {
-  background: #11131a;
+  background: #4A080D;
   padding: 18px;
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid #292d38;
+  border-bottom: 1px solid #D6AE50;
 }
 
 .logo {
+  color: #E9C66B;
   font-size: 22px;
   font-weight: bold;
   text-align: center;
@@ -42,41 +41,29 @@ nav {
 }
 
 nav button {
-  background: #1b1e27;
-  color: #fff;
-  border: 0;
+  background: #650B12;
+  color: #E9C66B;
+  border: 1px solid #D6AE50;
   padding: 10px 14px;
   border-radius: 8px;
   cursor: pointer;
 }
 
-.panel {
-  display: none;
-  padding: 35px 18px;
-}
-
-.panel.active {
-  display: block;
-}
-
-.container {
-  max-width: 900px;
-  margin: auto;
-}
+.panel { display: none; padding: 35px 18px; }
+.panel.active { display: block; }
+.container { max-width: 900px; margin: auto; }
 
 .hero {
   text-align: center;
   padding: 50px 10px;
 }
 
-.hero h1 {
-  font-size: 40px;
-  margin-bottom: 10px;
+.hero h1, h1, h2, h3 {
+  color: #E9C66B;
 }
 
-.hero p {
-  color: #b8bdc9;
-}
+.hero h1 { font-size: 40px; margin-bottom: 10px; }
+.hero p { color: #F4DFA7; }
 
 .products {
   display: grid;
@@ -86,18 +73,17 @@ nav button {
 }
 
 .card {
-  background: #151820;
-  border: 1px solid #292d38;
+  background: #4A080D;
+  border: 1px solid #D6AE50;
   border-radius: 15px;
   padding: 24px;
   text-align: center;
 }
 
-.card h2 {
-  font-size: 20px;
-}
+.card h2 { font-size: 20px; }
 
 .price {
+  color: #4AA8FF;
   font-size: 28px;
   font-weight: bold;
   margin: 18px 0;
@@ -106,74 +92,67 @@ nav button {
 .buy {
   width: 100%;
   padding: 13px;
-  border: 0;
+  border: 1px solid #F2D078;
   border-radius: 9px;
-  background: #19c37d;
-  color: #fff;
+  background: #D6AE50;
+  color: #450B0F;
   font-weight: bold;
   font-size: 16px;
   cursor: pointer;
 }
 
-input,
-select {
+input, select {
   width: 100%;
   padding: 13px;
   margin: 8px 0 14px;
   border-radius: 8px;
-  border: 1px solid #343945;
-  background: #101219;
-  color: #fff;
+  border: 1px solid #D6AE50;
+  background: #35070B;
+  color: #F4DFA7;
 }
 
-label {
-  display: block;
-  margin-top: 10px;
-  color: #d9dce3;
-}
+input::placeholder { color: #C7A96A; }
+label { display: block; margin-top: 10px; color: #E9C66B; }
 
 .box {
   max-width: 500px;
   margin: auto;
-  background: #151820;
+  background: #4A080D;
   padding: 25px;
   border-radius: 15px;
-  border: 1px solid #292d38;
+  border: 1px solid #D6AE50;
 }
 
 .message {
   margin: 15px 0;
   padding: 12px;
   border-radius: 8px;
-  background: #20242d;
+  background: #7B1018;
+  border: 1px solid #A77B35;
 }
 
 .message.error {
-  background: #4a1e24;
+  background: #541018;
+  border-color: #FF7777;
+  color: #FFE0E0;
 }
 
 .message.success {
-  background: #174b37;
+  background: #174B37;
+  border-color: #56D6A0;
+  color: #D9FFEB;
 }
 
 .order {
-  background: #151820;
-  border: 1px solid #292d38;
+  background: #4A080D;
+  border: 1px solid #D6AE50;
   padding: 18px;
   border-radius: 12px;
   margin: 12px 0;
 }
 
-.small {
-  color: #aeb4c0;
-  font-size: 14px;
-}
-
-footer {
-  text-align: center;
-  color: #858b98;
-  padding: 35px;
-}
+.small { color: #F4DFA7; font-size: 14px; }
+footer { text-align: center; color: #E9C66B; padding: 35px; }
 </style>
 </head>
 
