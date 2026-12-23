@@ -535,6 +535,10 @@ const USD_TO_GHS = 12;
 
 function showPage(id) {
 
+  if (!auth.currentUser && id !== "account") {
+    id = "account";
+  }
+
   document
     .querySelectorAll(".panel")
     .forEach(function(panel) {
@@ -976,6 +980,7 @@ auth.onAuthStateChanged(
       logoutButton.style.display =
         "block";
 
+      showPage("home");
       checkPaymentReturn();
 
     } else {
@@ -991,6 +996,8 @@ auth.onAuthStateChanged(
 
       logoutButton.style.display =
         "none";
+
+      showPage("account");
     }
   }
 );
