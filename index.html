@@ -441,15 +441,14 @@ placeholder="e.g. 0241234567">
 <div class="message">
   <h3>MOOLRE PAYMENT</h3>
 
-  <p>Tap below to open the Moolre payment page.</p>
-
-  <p id="moolreAmountInstruction">The Ghana cedi amount will appear here when you select a card.</p>
+  <p id="moolreAmountInstruction">Your payment amount will be filled in automatically on the Moolre checkout page.</p>
 
   <button
     type="button"
     class="buy"
-    onclick="window.open('https://pos.moolre.com/uHdayvFRc6SI9PpDEl0rWK1Ao7NO43', '_blank')">
-    OPEN MOOLRE PAYMENT
+    id="moolrePayButton"
+    onclick="createMoolrePaymentLink()">
+    PAY WITH MOOLRE
   </button>
 
   <p>After payment, return here and enter your transaction ID below.</p>
@@ -602,6 +601,47 @@ function buyProduct(name, price) {
   );
 
   showPage("payment");
+}
+
+
+
+async function createMoolrePaymentLink() {
+  if (!selectedProduct) {
+    showMessage("Please select a card first.", "error");
+    return;
+  }
+
+  const button = document.getElementById("moolrePayButton");
+  button.disabled = true;
+  button.textContent = "CREATING PAYMENT...";
+
+  const externalref = "FCM-" + Date.now();
+
+  try {
+    const response = await fetch("https://free-card-money.vercel.app/api/link", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: selectedProduct,
+        externalref: externalref,
+        email: (auth.currentUser && auth.currentUser.email) || "payments@freecard.store"
+      })
+    });
+
+    const result = await response.json();
+    const paymentUrl = result && result.data && result.data.authorization_url;
+
+    if (!response.ok || result.status !== 1 || !paymentUrl) {
+      throw new Error((result && result.message) || "Could not create the Moolre payment link.");
+    }
+
+    window.location.href = paymentUrl;
+  } catch (error) {
+    console.error("Moolre checkout error:", error);
+    showMessage(error.message || "Unable to start payment. Please try again.", "error");
+    button.disabled = false;
+    button.textContent = "PAY WITH MOOLRE";
+  }
 }
 
 
