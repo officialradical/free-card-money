@@ -10,9 +10,9 @@ function json(res, status, data) {
 }
 
 const PRODUCTS = {
-  "Digital Card — Basic": 100,
-  "Digital Card — Plus": 200,
-  "Digital Card — Premium": 300
+  "Digital Card — Basic": 180,
+  "Digital Card — Plus": 300,
+  "Digital Card — Premium": 360
 };
 
 module.exports = async function handler(req, res) {
